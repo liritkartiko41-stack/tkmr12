@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Interaktif - PT Sreeya Sewu Indonesia Tbk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #06142e;
+            --bg-primary: #0b2545;
+            --bg-secondary: #134074;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #38bdf8;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --text-light: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, var(--bg-secondary), var(--bg-dark));
+            color: var(--text-light);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+            user-select: none;
+        }
+
+        /* ================= ANIMASI BACKGROUND BERGERAK ================= */
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.45;
+            animation: floatOrb 18s infinite alternate ease-in-out;
+        }
+
+        .orb-1 { width: 450px; height: 450px; background: #1d4ed8; top: -100px; left: -100px; }
+        .orb-2 { width: 550px; height: 550px; background: #0284c7; bottom: -150px; right: -100px; animation-delay: -5s; }
+        .orb-3 { width: 350px; height: 350px; background: #2563eb; top: 40%; left: 45%; animation-delay: -10s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, -40px) scale(1.12); }
+            100% { transform: translate(-40px, 50px) scale(0.95); }
+        }
+
+        .particles span {
+            position: absolute;
+            bottom: -50px;
+            background: rgba(56, 189, 248, 0.25);
+            border-radius: 50%;
+            animation: riseUp 15s infinite linear;
+        }
+
+        @keyframes riseUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        /* ================= 3 AYAM BESAR INTERAKTIF & TELUR ================= */
+        .chicken-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 15;
+            overflow: hidden;
+        }
+
+        .chicken-actor {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: transform 0.2s ease, opacity 0.35s ease;
+            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+        }
+
+        .chicken-actor:hover {
+            filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.85));
+        }
+
+        .chicken-inner {
+            width: 100%;
+            height: 100%;
+            animation: chickenWaddle 0.45s infinite alternate ease-in-out;
+        }
+
+        @keyframes chickenWaddle {
+            0% { transform: translateY(0) rotate(-4deg); }
+            100% { transform: translateY(-8px) rotate(4deg); }
+        }
+
+        .chicken-actor.laying .chicken-inner {
+            animation: chickenLayJump 0.45s ease;
+        }
+
+        @keyframes chickenLayJump {
+            0% { transform: scale(1, 1) translateY(0); }
+            40% { transform: scale(1.2, 0.8) translateY(6px); }
+            75% { transform: scale(0.9, 1.15) translateY(-22px); }
+            100% { transform: scale(1, 1) translateY(0); }
+        }
+
+        .chicken-actor.vanished {
+            transform: scale(0) rotate(180deg) !important;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .laid-egg {
+            position: absolute;
+            width: 44px;
+            height: 54px;
+            pointer-events: auto;
+            cursor: pointer;
+            z-index: 14;
+            animation: eggDrop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.4));
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .laid-egg:hover {
+            transform: scale(1.18) rotate(8deg);
+        }
+
+        @keyframes eggDrop {
+            0% { transform: translateY(-30px) scale(0.3); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .chicken-status-pill {
+            position: fixed;
+            bottom: 22px;
+            left: 28px;
+            z-index: 20;
+            background: rgba(6, 20, 46, 0.82);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chicken-status-pill button {
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid var(--accent-cyan);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .chicken-status-pill button:hover {
+            background: var(--accent-blue);
+        }
+
+        /* ================= CONTAINER SLIDE ================= */
+        .slides-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2.5rem 4rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.94) translateY(25px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+        }
+
+        .slide.prev {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.06) translateY(-25px);
+        }
+
+        /* ================= SLIDE 1: LOGO SREEYA ================= */
+        .logo-stage {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(56, 189, 248, 0.35);
+            animation: pulseRing 3.5s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .ring-1 { width: 220px; height: 220px; background: rgba(29, 78, 216, 0.25); animation-delay: 0s; }
+        .ring-2 { width: 290px; height: 290px; background: rgba(37, 99, 235, 0.15); animation-delay: 0.6s; }
+        .ring-3 { width: 360px; height: 360px; background: rgba(56, 189, 248, 0.08); animation-delay: 1.2s; }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            50% { transform: scale(1.08); opacity: 0.45; }
+            100% { transform: scale(0.85); opacity: 0.9; }
+        }
+
+        .logo-circle {
+            position: relative;
+            z-index: 3;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 50px rgba(56, 189, 248, 0.6);
+            overflow: hidden;
+            animation: logoEntrance 1.2s ease-out;
+        }
+
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes logoEntrance {
+            0% { transform: scale(0.3) rotate(-15deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .slide1-hint {
+            margin-top: 2.5rem;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            animation: blink 2s infinite;
+            text-align: center;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* ================= SLIDE 2: JUDUL PRESENTASI ================= */
+        .title-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 3.5rem 4rem;
+            max-width: 1050px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .title-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-blue));
+        }
+
+        .company-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1.5rem;
+        }
+
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.8rem;
+            background: linear-gradient(90deg, #ffffff, #bae6fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 1.5rem;
+        }
+
+        .meta-item span {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-cyan);
+        }
+
+        .meta-item p {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+
+        /* ================= SLIDE 3: ANGGOTA KELOMPOK ================= */
+        .section-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        .section-header .underline {
+            width: 90px;
+            height: 4px;
+            background: var(--accent-cyan);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem 1.8rem;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .member-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 0.95rem 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateX(8px);
+            background: rgba(56, 189, 248, 0.16);
+            border-color: var(--accent-cyan);
+        }
+
+        .member-left {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .member-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .member-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .member-npm {
+            font-family: monospace;
+            font-size: 0.9rem;
+            background: rgba(15, 23, 42, 0.5);
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            color: var(--accent-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+
+        /* ================= SLIDE 4 - 17: BINGKAI MATERI (16:9) ================= */
+        .content-slide-container {
+            width: 100%;
+            max-width: 1180px;
+            height: 82vh;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .slide-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 0.5rem;
+        }
+
+        .slide-badge {
+            background: rgba(56, 189, 248, 0.18);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .slide-title-label {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .ppt-frame {
+            flex: 1;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 100%;
+            margin: 0 auto;
+            background: #06142e;
+            border: 2px solid rgba(56, 189, 248, 0.45);
+            border-radius: 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ppt-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ================= SLIDE 18: TERIMA KASIH ================= */
+        .thanks-box {
+            text-align: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            padding: 4rem 5rem;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .thanks-box h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .thanks-box p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .thanks-footer {
+            display: inline-block;
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        /* ================= KONTROL NAVIGASI & PROGRESS ================= */
+        .nav-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 28px;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(6, 20, 46, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 8px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-btn {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #fff;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            transition: all 0.25s;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent-blue);
+            transform: scale(1.08);
+        }
+
+        .slide-counter {
+            font-size: 0.9rem;
+            font-weight: 600;
+            min-width: 65px;
+            text-align: center;
+            color: var(--accent-cyan);
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+            width: 0%;
+            z-index: 30;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 900px) {
+            .slide { padding: 1.5rem; }
+            .title-card { padding: 2rem; }
+            .main-title { font-size: 1.7rem; }
+            .members-grid { grid-template-columns: 1fr; gap: 0.6rem; max-height: 68vh; overflow-y: auto; padding-right: 5px; }
+            .member-card { padding: 0.7rem 1rem; }
+            .member-name { font-size: 0.9rem; }
+            .content-slide-container { height: 75vh; }
+            .slide-title-label { font-size: 1rem; }
+            .thanks-box { padding: 2.5rem 1.5rem; }
+            .thanks-box h1 { font-size: 2.4rem; }
+            .chicken-actor { width: 80px; height: 80px; }
+            .chicken-status-pill { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animasi Bergerak -->
+    <div class="bg-animation">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Layer 3 Ayam Besar Interaktif -->
+    <div class="chicken-layer" id="chickenLayer"></div>
+
+    <!-- Keterangan Interaksi Ayam di Pojok Kiri Bawah -->
+    <div class="chicken-status-pill">
+        <span>🐔 Klik Ayam = Bertelur &bull; Klik 2x = Hilang</span>
+        <button id="resetChickensBtn" title="Munculkan kembali ayam & bersihkan telur">Reset Ayam</button>
+    </div>
+
+    <!-- Container Utama 18 Slide -->
+    <div class="slides-wrapper">
+
+        <!-- ================= SLIDE 1: LOGO ================= -->
+        <section class="slide active">
+            <div class="logo-stage">
+                <div class="ring ring-3"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-1"></div>
+                <div class="logo-circle">
+                    <img src="logo.jpg.jpg" alt="Logo PT Sreeya Sewu Indonesia Tbk">
+                </div>
+            </div>
+            <p class="slide1-hint">Geser Layar / Tekan Panah Kanan untuk Mulai</p>
+        </section>
+
+        <!-- ================= SLIDE 2: JUDUL ================= -->
+        <section class="slide">
+            <div class="title-card">
+                <div class="company-badge">
+                    🏢 PT Sreeya Sewu Indonesia Tbk
+                </div>
+                <h1 class="main-title">
+                    RISK REGISTER &amp; MITIGASI TERKAIT UTANG DAN PIUTANG
+                </h1>
+                <div class="meta-info">
+                    <div class="meta-item">
+                        <span>Mata Kuliah</span>
+                        <p>Tata Kelola Manajemen &amp; Risiko</p>
+                    </div>
+                    <div class="meta-item">
+                        <span>Dosen Pengampu</span>
+                        <p>Condro Widodo, S.E., M.S.A</p>
+                    </div>
+                    <div class="meta-item">
+                        <span>Penyusun</span>
+                        <p>Kelompok 2</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 3: ANGGOTA KELOMPOK ================= -->
+        <section class="slide">
+            <div class="section-header">
+                <h2>ANGGOTA KELOMPOK 2</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="members-grid">
+                <div class="member-card">
+                    <div class="member-left">
+                        <div class="member-num">1</div>
+                        <div class="member-name">Nola Hadyahtun Nabila</div>
+                    </div>
+                    <div class="member-npm">25013010013</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-left">
+                        <div class="member-num">2</div>
+                        <div class="member-name">Richi Syetiawati</div>
+                    </div>
+                    <div class="member-npm">25013010037</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-left">
+                        <div class="member-num">3</div>
+                        <div class="member-name">Lirit Kartiko Wati</div>
+                    </div>
+                    <div class="member-npm">25013010053</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-left">
+                        <div class="member-num">4</div>
+                        <div class="member-name">Frieska Amelia Bella Trisnanda</div>
+                    </div>
+                    <div class="member-npm">25013010073</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-left">
+                        <div class="member-num">5</div>
+                        <div class="member-name">Zia Mazaya Qanita</div>
+                    </div>
+                    <div class="member-npm">25013010074</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-left">
+                        <div class="member-num">6</div>
+                        <div class="member-name">Natalia Rahayu Putri Kristiani</div>
+                    </div>
+                    <div class="member-npm">25013010075</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-left">
+                        <div class="member-num">7</div>
+                        <div class="member-name">Sabita Amelia Restu Putri</div>
+                    </div>
+                    <div class="member-npm">25013010126</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-left">
+                        <div class="member-num">8</div>
+                        <div class="member-name">Niken Sasi Herlambang</div>
+                    </div>
+                    <div class="member-npm">25013010272</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 4: MATERI 1 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 1 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 4 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide1.jpg.jpg" alt="Materi 1">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 5: MATERI 2 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 2 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 5 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide2.jpg.jpg" alt="Materi 2">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 6: MATERI 3 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 3 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 6 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide3.jpg.jpg" alt="Materi 3">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 7: MATERI 4 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 4 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 7 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide4.jpg.jpg" alt="Materi 4">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 8: MATERI 5 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 5 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 8 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slidei5.jpg.jpg" alt="Materi 5">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 9: MATERI 6 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 6 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 9 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide6.jpg.jpg" alt="Materi 6">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 10: MATERI 7 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 7 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 10 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide7.jpg.jpg" alt="Materi 7">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 11: MATERI 8 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 8 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 11 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide8.jpg.jpg" alt="Materi 8">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 12: MATERI 9 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 9 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 12 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide9.jpg.jpg" alt="Materi 9">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 13: MATERI 10 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 10 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 13 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide10.jpg.jpg" alt="Materi 10">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 14: MATERI 11 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 11 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 14 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide11.jpg.jpg" alt="Materi 11">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 15: MATERI 12 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 12 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 15 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide12.jpg.jpg" alt="Materi 12">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 16: MATERI 13 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 13 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 16 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide13.jpg.jpg" alt="Materi 13">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 17: MATERI 14 ================= -->
+        <section class="slide">
+            <div class="content-slide-container">
+                <div class="slide-top-bar">
+                    <div class="slide-title-label">Materi 14 — PT Sreeya Sewu Indonesia Tbk</div>
+                    <span class="slide-badge">Slide 17 dari 18</span>
+                </div>
+                <div class="ppt-frame">
+                    <img src="slide14.jpg.jpg" alt="Materi 14">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 18: TERIMA KASIH ================= -->
+        <section class="slide">
+            <div class="thanks-box">
+                <h1>TERIMA KASIH</h1>
+                <p>Atas Perhatian dan Partisipasi dalam Sesi Presentasi Ini</p>
+                <div class="thanks-footer">
+                    Kelompok 2 &bull; PT Sreeya Sewu Indonesia Tbk
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Navigasi Bawah -->
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" title="Slide Sebelumnya">&#10094;</button>
+        <span class="slide-counter" id="slideCounter">1 / 18</span>
+        <button class="nav-btn" id="nextBtn" title="Slide Berikutnya">&#10095;</button>
+        <button class="nav-btn" id="fullscreenBtn" title="Layar Penuh">&#x26F6;</button>
+    </div>
+
+    <!-- Garis Progress -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <script>
+        // 1. Partikel Bergerak di Background
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 25; i++) {
+            const span = document.createElement('span');
+            const size = Math.random() * 14 + 4;
+            span.style.width = `${size}px`;
+            span.style.height = `${size}px`;
+            span.style.left = `${Math.random() * 100}%`;
+            span.style.animationDuration = `${Math.random() * 12 + 10}s`;
+            span.style.animationDelay = `${Math.random() * 10}s`;
+            particlesContainer.appendChild(span);
+        }
+
+        // 2. Sistem 3 Ayam Besar Interaktif (Jalan, Bertelur saat diklik 1x, Hilang saat diklik 2x)
+        const chickenLayer = document.getElementById('chickenLayer');
+        const chickenSVG = `
+            <div class="chicken-inner">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Kaki -->
+                    <path d="M48 92 L45 110 M45 110 L38 112 M45 110 L51 113" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M70 92 L73 110 M73 110 L66 112 M73 110 L79 113" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Ekor -->
+                    <path d="M25 65 C10 50, 12 35, 28 45 C22 30, 36 26, 42 44 Z" fill="#e2e8f0"/>
+                    <!-- Badan Ayam Gemuk -->
+                    <ellipse cx="60" cy="68" rx="34" ry="28" fill="#ffffff"/>
+                    <!-- Sayap -->
+                    <path d="M48 64 C40 66, 40 82, 56 80 C66 78, 66 64, 48 64 Z" fill="#cbd5e1"/>
+                    <!-- Kepala & Leher -->
+                    <circle cx="82" cy="42" r="18" fill="#ffffff"/>
+                    <!-- Jengger Merah -->
+                    <path d="M74 25 C72 15, 80 14, 83 22 C86 13, 94 15, 91 25 Z" fill="#ef4444"/>
+                    <!-- Pial Bawah Paruh -->
+                    <circle cx="94" cy="51" r="5" fill="#ef4444"/>
+                    <!-- Paruh Oranye -->
+                    <polygon points="98,39 112,44 98,49" fill="#f59e0b"/>
+                    <!-- Mata -->
+                    <circle cx="87" cy="39" r="3.2" fill="#0f172a"/>
+                    <circle cx="88" cy="38" r="1" fill="#ffffff"/>
+                </svg>
+            </div>
+        `;
+
+        const eggSVG = `
+            <svg viewBox="0 0 60 75" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="eggGrad" cx="35%" cy="30%" r="65%">
+                        <stop offset="0%" stop-color="#fffbeb"/>
+                        <stop offset="60%" stop-color="#fde68a"/>
+                        <stop offset="100%" stop-color="#d97706"/>
+                    </radialGradient>
+                </defs>
+                <path d="M30 5 C14 5, 6 30, 6 48 C6 63, 17 71, 30 71 C43 71, 54 63, 54 48 C54 30, 46 5, 30 5 Z" fill="url(#eggGrad)"/>
+            </svg>
+        `;
+
+        const chickens = [];
+        const startPositions = [
+            { x: 80, y: window.innerHeight - 175, vx: 1.6, vy: -0.35 },
+            { x: window.innerWidth - 220, y: 110, vx: -1.4, vy: 0.3 },
+            { x: window.innerWidth / 2, y: window.innerHeight - 210, vx: 1.9, vy: 0.25 }
+        ];
+
+        function spawnEgg(x, y) {
+            const egg = document.createElement('div');
+            egg.className = 'laid-egg';
+            egg.style.left = `${x + 30}px`;
+            egg.style.top = `${y + 60}px`;
+            egg.title = 'Klik telur untuk menghilangkan';
+            egg.innerHTML = eggSVG;
+
+            egg.addEventListener('click', (e) => {
+                e.stopPropagation();
+                egg.style.transform = 'scale(0)';
+                egg.style.opacity = '0';
+                setTimeout(() => egg.remove(), 250);
+            });
+
+            chickenLayer.appendChild(egg);
+        }
+
+        function createChickens() {
+            chickenLayer.innerHTML = '';
+            chickens.length = 0;
+
+            for (let i = 0; i < 3; i++) {
+                const el = document.createElement('div');
+                el.className = 'chicken-actor';
+                el.innerHTML = chickenSVG;
+                el.title = 'Klik 1x: Bertelur | Klik 2x: Hilang';
+
+                const data = {
+                    el: el,
+                    x: startPositions[i].x,
+                    y: startPositions[i].y,
+                    vx: startPositions[i].vx,
+                    vy: startPositions[i].vy,
+                    vanished: false,
+                    clickTimer: null
+                };
+
+                // Klik 1x = Bertelur, Klik 2x = Hilang
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (data.vanished) return;
+
+                    if (data.clickTimer) {
+                        // Double Click -> Ayam Hilang
+                        clearTimeout(data.clickTimer);
+                        data.clickTimer = null;
+                        data.vanished = true;
+                        el.classList.add('vanished');
+                    } else {
+                        // Single Click -> Tunggu sebentar untuk memastikan bukan double-click, lalu bertelur
+                        data.clickTimer = setTimeout(() => {
+                            data.clickTimer = null;
+                            el.classList.remove('laying');
+                            void el.offsetWidth; // trigger ulang animasi lompat
+                            el.classList.add('laying');
+                            spawnEgg(data.x, data.y);
+                        }, 230);
+                    }
+                });
+
+                chickenLayer.appendChild(el);
+                chickens.push(data);
+            }
+        }
+
+        function animateChickens() {
+            const maxX = window.innerWidth - 115;
+            const maxY = window.innerHeight - 135;
+
+            chickens.forEach(c => {
+                if (c.vanished) return;
+
+                c.x += c.vx;
+                c.y += c.vy;
+
+                if (c.x <= 10) {
+                    c.x = 10;
+                    c.vx = Math.abs(c.vx);
+                } else if (c.x >= maxX) {
+                    c.x = maxX;
+                    c.vx = -Math.abs(c.vx);
+                }
+
+                if (c.y <= 55) {
+                    c.y = 55;
+                    c.vy = Math.abs(c.vy);
+                } else if (c.y >= maxY) {
+                    c.y = maxY;
+                    c.vy = -Math.abs(c.vy);
+                }
+
+                const flip = c.vx >= 0 ? 1 : -1;
+                c.el.style.left = `${c.x}px`;
+                c.el.style.top = `${c.y}px`;
+                c.el.style.transform = `scaleX(${flip})`;
+            });
+
+            requestAnimationFrame(animateChickens);
+        }
+
+        document.getElementById('resetChickensBtn').addEventListener('click', () => {
+            createChickens();
+        });
+
+        createChickens();
+        animateChickens();
+
+        // 3. Navigasi Slide
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const slideCounter = document.getElementById('slideCounter');
+        const progressBar = document.getElementById('progressBar');
+
+        function updateSlides(newIndex) {
+            if (newIndex < 0) newIndex = 0;
+            if (newIndex >= totalSlides) newIndex = totalSlides - 1;
+
+            slides.forEach((slide, idx) => {
+                slide.classList.remove('active', 'prev');
+                if (idx === newIndex) {
+                    slide.classList.add('active');
+                } else if (idx < newIndex) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            currentSlide = newIndex;
+            slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+        }
+
+        nextBtn.addEventListener('click', () => updateSlides(currentSlide + 1));
+        prevBtn.addEventListener('click', () => updateSlides(currentSlide - 1));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                updateSlides(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                updateSlides(currentSlide - 1);
+            }
+        });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) {
+                updateSlides(currentSlide + 1);
+            } else if (touchEndX - touchStartX > 50) {
+                updateSlides(currentSlide - 1);
+            }
+        }, { passive: true });
+
+        fullscreenBtn.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        });
+
+        updateSlides(0);
+    </script>
+</body>
+</html>
